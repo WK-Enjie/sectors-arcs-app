@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O Level E-Math 4052 — Circles Mastery</title>
+<style>
+:root{--primary:#2563eb;--primary-dark:#1d4ed8;--secondary:#7c3aed;--success:#10b981;--warning:#f59e0b;--danger:#ef4444;--dark:#1e293b;--light:#f8fafc;--gray:#64748b;--border:#e2e8f0}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;line-height:1.6;color:var(--dark);background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh}
+header{background:#fff;box-shadow:0 4px 6px -1px rgba(0,0,0,.1);position:sticky;top:0;z-index:100}
+nav{max-width:1200px;margin:0 auto;padding:.75rem 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem}
+.logo{font-size:1.35rem;font-weight:bold;background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent}
+.mobile-menu-btn{display:none;background:var(--primary);color:#fff;border:none;padding:.4rem .85rem;border-radius:8px;font-size:.92rem;cursor:pointer}
+.nav-links{display:flex;gap:.25rem .7rem;flex-wrap:wrap;list-style:none}
+.nav-links a{text-decoration:none;color:var(--dark);font-weight:500;transition:color .3s;cursor:pointer;font-size:.85rem;padding:.18rem .4rem;border-radius:6px}
+.nav-links a:hover,.nav-links a.active{color:var(--primary);background:#eff6ff}
+.progress-indicator{background:var(--light);padding:.35rem .7rem;border-radius:20px;font-size:.82rem;font-weight:600}
+main{background:#fff;max-width:1200px;margin:2rem auto;border-radius:16px;box-shadow:0 20px 25px -5px rgba(0,0,0,.1);overflow:hidden}
+.hero{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;padding:2.2rem 1.8rem;text-align:center}
+.hero h1{font-size:2.1rem;margin-bottom:.7rem;animation:fadeInUp .8s ease}
+.hero p{font-size:1.05rem;opacity:.95;max-width:640px;margin:0 auto;animation:fadeInUp .8s ease .2s both}
+.section{padding:2.2rem 1.8rem;display:none}
+.section.active{display:block;animation:fadeIn .5s ease}
+h2{color:var(--primary);margin-bottom:1.3rem;font-size:1.7rem;border-bottom:3px solid var(--border);padding-bottom:.45rem}
+h3{color:var(--secondary);margin:1.3rem 0 .7rem;font-size:1.25rem}
+h4{margin-bottom:.4rem}
+.card{background:var(--light);border-radius:12px;padding:1.4rem;margin:.9rem 0;border-left:4px solid var(--primary);transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 15px -3px rgba(0,0,0,.1)}
+.formula-box{background:#fff;border:2px solid var(--primary);border-radius:8px;padding:1.3rem;margin:.9rem 0;text-align:center;font-family:'Courier New',Courier,monospace;font-size:1.1rem;position:relative;overflow:hidden}
+.formula-box::before{content:"FORMULA";position:absolute;top:0;right:0;background:var(--primary);color:#fff;padding:.18rem .65rem;font-size:.65rem;font-weight:bold;border-bottom-left-radius:8px;font-family:'Segoe UI',sans-serif}
+.formula-box.rad{border-color:var(--secondary)}
+.formula-box.rad::before{background:var(--secondary);content:"RADIAN FORMULA"}
+.formula-box.general{border-color:var(--warning)}
+.formula-box.general::before{background:var(--warning);color:#fff;content:"GENERAL FORMULA"}
+.formula-box small{font-family:'Segoe UI',sans-serif;color:var(--gray);font-size:.85rem}
+.decision-tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:1.1rem;margin:1.4rem 0}
+.decision-card{background:#fff;border:3px solid var(--border);border-radius:12px;padding:1.2rem;text-align:center;cursor:pointer;transition:all .3s}
+.decision-card:hover{border-color:var(--primary);transform:scale(1.02)}
+.decision-card h4{color:var(--primary);margin-bottom:.35rem;font-size:1.05rem}
+.decision-card p{font-size:.85rem;color:var(--gray)}
+.badge{display:inline-block;padding:.18rem .6rem;border-radius:20px;font-size:.78rem;font-weight:600;margin:.15rem}
+.badge-deg{background:#dbeafe;color:var(--primary)}
+.badge-rad{background:#ede9fe;color:var(--secondary)}
+.badge-warning{background:#fef3c7;color:#92400e}
+.question-block{background:#fff;border:2px solid var(--border);border-radius:12px;padding:1.6rem;margin:1.3rem 0}
+.question-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.7rem;flex-wrap:wrap;gap:.7rem}
+.question-number{background:var(--primary);color:#fff;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:1.05rem;flex-shrink:0}
+.question-text{font-size:1rem;margin:.7rem 0;padding:.9rem;background:var(--light);border-radius:8px;border-left:4px solid var(--secondary)}
+.difficulty{font-size:.8rem;padding:.18rem .6rem;border-radius:20px;font-weight:600}
+.difficulty.easy{background:#d1fae5;color:#065f46}
+.difficulty.medium{background:#fef3c7;color:#92400e}
+.difficulty.hard{background:#fee2e2;color:#991b1b}
+.solution{display:none;margin-top:1.2rem;padding:1.2rem;background:#f0fdf4;border-radius:8px;border-left:4px solid var(--success)}
+.solution.show{display:block;animation:slideDown .3s ease}
+.solution.rad-sol{background:#f5f3ff;border-left-color:var(--secondary)}
+.solution h4{color:#065f46;margin-bottom:.5rem}
+.solution.rad-sol h4{color:var(--secondary)}
+.solution .step{margin:.35rem 0;padding:.35rem 0;border-bottom:1px dashed #d1fae5}
+.solution.rad-sol .step{border-bottom-color:#e9e5ff}
+.solution .step:last-child{border-bottom:none}
+.solution .final-answer{font-weight:bold;font-size:1.02rem;color:var(--success);margin-top:.5rem;padding-top:.4rem;border-top:2px solid var(--success)}
+.solution.rad-sol .final-answer{color:var(--secondary);border-top-color:var(--secondary)}
+.btn{padding:.6rem 1.2rem;border:none;border-radius:8px;font-size:.9rem;font-weight:600;cursor:pointer;transition:all .3s;display:inline-flex;align-items:center;gap:.35rem;text-decoration:none;line-height:1.4}
+.btn:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px);box-shadow:0 4px 12px rgba(37,99,235,.3)}
+.btn-secondary{background:#fff;color:var(--primary);border:2px solid var(--primary)}
+.btn-secondary:hover{background:var(--light)}
+.btn-success{background:var(--success);color:#fff}
+.btn-success:hover{background:#059669}
+.btn-sm{padding:.3rem .7rem;font-size:.8rem}
+.btn-group{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.7rem}
+.interactive-demo{background:#fff;border:2px solid var(--border);border-radius:12px;padding:1.6rem;margin:1.2rem 0;text-align:center}
+.demo-controls{display:flex;flex-wrap:wrap;gap:1.2rem;justify-content:center;align-items:center;margin:.9rem 0}
+.control-group{text-align:left;min-width:160px}
+.control-group label{display:block;font-weight:600;font-size:.85rem;color:var(--gray);margin-bottom:.15rem}
+.control-group input[type="range"]{width:100%;accent-color:var(--primary)}
+.control-group .vd{font-weight:bold;color:var(--primary);font-size:1rem}
+.demo-result{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.7rem;margin-top:.9rem;text-align:center}
+.demo-result-item{background:var(--light);padding:.55rem;border-radius:8px}
+.demo-result-item .lb{font-size:.75rem;color:var(--gray)}
+.demo-result-item .vl{font-size:1.05rem;font-weight:bold;color:var(--primary)}
+canvas{border:1px solid var(--border);border-radius:8px;max-width:100%;display:block;margin:.4rem auto}
+input[type="number"],input[type="text"],select{padding:.55rem;border:2px solid var(--border);border-radius:6px;font-size:.92rem;font-family:inherit;width:100%;max-width:260px;margin:.15rem 0;transition:border-color .3s,box-shadow .3s}
+input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.feedback{padding:.75rem;border-radius:8px;margin:.7rem 0;display:none}
+.feedback.show{display:block;animation:fadeIn .3s ease}
+.feedback.correct{background:#d1fae5;color:#065f46;border-left:4px solid var(--success)}
+.feedback.incorrect{background:#fee2e2;color:#991b1b;border-left:4px solid var(--danger)}
+.answer-input-group{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap;margin-top:.55rem}
+.answer-input-group input{max-width:130px}
+.confusion-alert{background:#fffbeb;border-left:4px solid var(--warning);padding:.9rem 1.1rem;margin:.9rem 0;border-radius:0 8px 8px 0}
+.confusion-alert strong{color:#92400e;display:flex;align-items:center;gap:.35rem;margin-bottom:.35rem}
+.tip-box{background:#eff6ff;border-left:4px solid var(--primary);padding:.9rem 1.1rem;margin:.9rem 0;border-radius:0 8px 8px 0}
+.tip-box strong{color:var(--primary)}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem;margin:1.2rem 0}
+.calc-card{background:var(--light);border-radius:12px;padding:1.2rem;border:2px solid var(--border);transition:border-color .3s}
+.calc-card:hover{border-color:var(--primary)}
+.calc-card h4{color:var(--primary);margin-bottom:.7rem;font-size:1rem}
+.calc-card label{font-size:.82rem;font-weight:600;color:var(--gray);display:block;margin-top:.4rem}
+.calc-card .result{margin-top:.7rem;padding:.7rem;background:#fff;border-radius:8px;font-weight:bold;color:var(--success);min-height:42px;display:flex;align-items:center;justify-content:center;font-size:.88rem;text-align:center}
+.score-display{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;padding:1.2rem;border-radius:12px;text-align:center;margin:.9rem 0}
+.score-display .sn{font-size:2.3rem;font-weight:bold}
+.score-display .sl{font-size:.85rem;opacity:.9}
+.progress-bar{width:100%;height:8px;background:var(--border);border-radius:4px;overflow:hidden;margin:1.2rem 0}
+.progress-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--primary),var(--secondary));transition:width .5s ease}
+.study-plan{display:grid;gap:.7rem}
+.day-card{background:#fff;border:2px solid var(--border);border-radius:12px;padding:1.2rem;cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
+.day-card:hover{border-color:var(--primary);transform:translateX(4px)}
+.day-card.completed{border-color:var(--success);background:#f0fdf4}
+.day-card.completed::after{content:"✓";position:absolute;top:.7rem;right:.7rem;background:var(--success);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.day-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.25rem}
+.day-number{font-weight:bold;color:var(--primary);font-size:1rem}
+.day-time{color:var(--gray);font-size:.82rem}
+.theorem-card{background:#fff;border:2px solid var(--border);border-radius:12px;padding:1.2rem;margin:.9rem 0;display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:start}
+.theorem-info h4{color:var(--primary);margin-bottom:.35rem}
+.theorem-tag{display:inline-block;background:#ede9fe;color:var(--secondary);padding:.1rem .5rem;border-radius:12px;font-size:.75rem;font-weight:600;margin-bottom:.35rem}
+.nav-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem;padding-top:1.2rem;border-top:2px solid var(--border)}
+.angle-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:.5rem;margin:1rem 0}
+.angle-grid-item{background:#fff;border:2px solid var(--border);border-radius:8px;padding:.5rem;text-align:center}
+.angle-grid-item .dg{font-weight:bold;color:var(--primary);font-size:.9rem}
+.angle-grid-item .rd{color:var(--secondary);font-size:.82rem;margin-top:.1rem}
+.converter-row{display:flex;gap:.9rem;align-items:center;flex-wrap:wrap;margin:.7rem 0}
+.converter-row input{max-width:120px}
+.converter-row .eq{font-size:1.3rem;font-weight:bold;color:var(--primary)}
+.formula-table{width:100%;border-collapse:collapse;margin:.9rem 0;font-size:.88rem}
+.formula-table th,.formula-table td{padding:.55rem .7rem;border:1px solid var(--border);text-align:center}
+.formula-table th{background:var(--primary);color:#fff;font-size:.82rem}
+.formula-table td:first-child{font-weight:600;background:var(--light);text-align:left}
+.formula-table .hl{background:#ede9fe;font-weight:bold;color:var(--secondary)}
+.radian-hl{background:linear-gradient(135deg,#ede9fe,#dbeafe);border:3px solid var(--secondary);border-radius:12px;padding:1.3rem;margin:1.3rem 0;text-align:center}
+.radian-hl .big{font-size:1.8rem;font-weight:bold;color:var(--secondary)}
+ul,ol{margin:.4rem 0 .4rem 1.4rem}
+li{margin:.2rem 0}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+@media print{body{background:#fff}header,.hero,.btn,.btn-group,.nav-links,.interactive-demo,.mobile-menu-btn,.nav-bottom,.progress-indicator,.score-display{display:none!important}main{margin:0;box-shadow:none;border-radius:0}.section{display:block!important;page-break-inside:avoid}.solution{display:block!important}}
+@media(max-width:768px){.hero h1{font-size:1.5rem}.hero p{font-size:.92rem}.hero{padding:1.6rem 1rem}.section{padding:1.2rem .9rem}.question-block{padding:1.1rem .8rem}.mobile-menu-btn{display:block}.nav-links{display:none;width:100%}.nav-links.show{display:flex;flex-direction:column}h2{font-size:1.35rem}.theorem-card{grid-template-columns:1fr}.decision-tree{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.demo-controls{flex-direction:column;align-items:stretch}.control-group{min-width:auto}.decision-tree{grid-template-columns:1fr}.angle-grid{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+    <div class="logo">📐 Circles Mastery</div>
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰ Menu</button>
+    <div class="nav-links" id="navLinks">
+        <a onclick="go('overview')" data-s="overview" class="active">Overview</a>
+        <a onclick="go('radians')" data-s="radians">Radians</a>
+        <a onclick="go('arc-length')" data-s="arc-length">Arc Length</a>
+        <a onclick="go('sector')" data-s="sector">Sector</a>
+        <a onclick="go('segment')" data-s="segment">Segment</a>
+        <a onclick="go('triangles')" data-s="triangles">Triangles</a>
+        <a onclick="go('theorems')" data-s="theorems">Theorems</a>
+        <a onclick="go('practice')" data-s="practice">Practice</a>
+        <a onclick="go('calculator')" data-s="calculator">Calculator</a>
+        <a onclick="go('tracker')" data-s="tracker">Tracker</a>
+    </div>
+    <div class="progress-indicator" id="prog">📊 0/12</div>
+</nav>
+</header>
+
+<main>
+<div class="hero">
+    <h1>🎯 Circles — Arc, Sector, Segment &amp; More</h1>
+    <p>Complete interactive guide for O Level E-Math 4052. Degrees and radians, with the Cosine Rule and Triangle Area for solving circles problems.</p>
+</div>
+
+<!-- ==================== OVERVIEW ==================== -->
+<div class="section active" id="overview">
+    <h2>📋 What You'll Master</h2>
+    <p style="margin-bottom:1.2rem">Work through each section, explore the demos, and test yourself with 12 exam-style questions.</p>
+    <div class="decision-tree">
+        <div class="decision-card" onclick="go('radians')"><h4>🔄 Radians</h4><p>Understand radian measure &amp; convert.</p><span class="badge badge-rad">Core</span></div>
+        <div class="decision-card" onclick="go('arc-length')"><h4>📏 Arc Length</h4><p>Length of any arc.</p><span class="badge badge-deg">Deg</span><span class="badge badge-rad">Rad</span></div>
+        <div class="decision-card" onclick="go('sector')"><h4>🔵 Sector Area</h4><p>Area of a pizza slice.</p><span class="badge badge-deg">Deg</span><span class="badge badge-rad">Rad</span></div>
+        <div class="decision-card" onclick="go('segment')"><h4>🌙 Segment</h4><p>Area between chord &amp; arc.</p><span class="badge badge-warning">Sector−Tri</span></div>
+        <div class="decision-card" onclick="go('triangles')"><h4>📐 Triangles in Circles</h4><p>Cosine Rule &amp; ½ab sin C applied.</p><span class="badge badge-deg">Key Skills</span></div>
+        <div class="decision-card" onclick="go('practice')"><h4>✏️ Practice</h4><p>12 exam-style questions.</p><span class="badge badge-warning">Test Yourself</span></div>
+    </div>
+
+    <h3>📝 Key Formulas at a Glance</h3>
+    <div style="overflow-x:auto">
+    <table class="formula-table">
+        <tr><th>Formula</th><th>Degrees (θ°)</th><th>Radians (θ rad)</th></tr>
+        <tr><td>Arc Length</td><td>(θ/360) × 2πr</td><td class="hl">s = rθ</td></tr>
+        <tr><td>Sector Area</td><td>(θ/360) × πr²</td><td class="hl">A = ½r²θ</td></tr>
+        <tr><td>Segment Area</td><td>Sector − ½r²sinθ</td><td class="hl">½r²(θ − sinθ)</td></tr>
+    </table>
+    </div>
+
+    <h3>🔧 General Tools You'll Need</h3>
+    <div class="formula-box general">Cosine Rule: &nbsp; a² = b² + c² − 2bc cos A</div>
+    <div class="formula-box general">Area of Triangle: &nbsp; Area = ½ ab sin C</div>
+
+    <div class="confusion-alert">
+        <strong>⚠️ Before You Start</strong>
+        Check your calculator mode! <b>MODE → DEG</b> for degrees, <b>MODE → RAD</b> for radians. Getting this wrong is the #1 silly mistake.
+    </div>
+
+    <div class="nav-bottom"><div></div><button class="btn btn-primary" onclick="go('radians')">Start → Radians</button></div>
+</div>
+
+<!-- ==================== RADIANS ==================== -->
+<div class="section" id="radians">
+    <h2>🔄 Radian Measure</h2>
+    <div class="card">
+        <h3>What is a Radian?</h3>
+        <p>A <b>radian</b> is the angle where the <b>arc length equals the radius</b>. Instead of dividing a circle into 360 arbitrary parts, radians use the circle's own radius as the measuring stick.</p>
+        <p style="margin-top:.4rem">Full turn = circumference = 2πr → so a full circle = <b>2π radians</b>.</p>
+    </div>
+
+    <div class="radian-hl">
+        <div class="big">2π rad = 360° &nbsp;⟹&nbsp; π rad = 180°</div>
+        <p style="margin-top:.4rem;color:var(--gray)">This is the single most important relationship!</p>
+    </div>
+
+    <h3>🔁 Conversion</h3>
+    <div class="formula-box rad">Degrees → Radians: &nbsp; θ<sub>rad</sub> = θ° × (π / 180)</div>
+    <div class="formula-box rad">Radians → Degrees: &nbsp; θ° = θ<sub>rad</sub> × (180 / π)</div>
+
+    <h3>📊 Common Angles</h3>
+    <div class="angle-grid" id="angleGrid"></div>
+
+    <h3>🎮 Interactive Demo — See a Radian</h3>
+    <div class="interactive-demo">
+        <canvas id="radCanvas" width="310" height="310"></canvas>
+        <div class="demo-controls">
+            <div class="control-group">
+                <label>Angle: <span class="vd" id="radDegV">57</span>°</label>
+                <input type="range" id="radSlider" min="1" max="360" value="57" oninput="demoRad()">
+            </div>
+        </div>
+        <div class="demo-result">
+            <div class="demo-result-item"><div class="lb">Degrees</div><div class="vl" id="rdD">57°</div></div>
+            <div class="demo-result-item"><div class="lb">Radians</div><div class="vl" id="rdR">0.995</div></div>
+            <div class="demo-result-item"><div class="lb">In terms of π</div><div class="vl" id="rdP">0.317π</div></div>
+            <div class="demo-result-item"><div class="lb">Arc ÷ Radius</div><div class="vl" id="rdA">0.995</div></div>
+        </div>
+        <div id="radHL" style="margin-top:.7rem;padding:.5rem;border-radius:8px;font-weight:bold;display:none"></div>
+    </div>
+
+    <h3>🔄 Quick Converter</h3>
+    <div class="interactive-demo" style="text-align:left">
+        <div class="converter-row">
+            <div><label style="font-weight:600;font-size:.82rem;color:var(--gray)">Degrees:</label>
+            <input type="number" id="cvD" placeholder="e.g. 120" oninput="cvDR()"></div>
+            <span class="eq">=</span>
+            <div><label style="font-weight:600;font-size:.82rem;color:var(--gray)">Radians:</label>
+            <input type="number" id="cvR" step="0.001" placeholder="e.g. 2.094" oninput="cvRD()"></div>
+        </div>
+        <div id="cvOut" style="margin-top:.4rem;font-weight:600;color:var(--secondary);min-height:1.3rem"></div>
+    </div>
+
+    <h3>Why Bother with Radians?</h3>
+    <div class="card" style="border-left-color:var(--secondary)">
+        <p>Because the formulas become <b>beautifully simple</b>:</p>
+        <div style="overflow-x:auto">
+        <table class="formula-table" style="margin-top:.7rem">
+            <tr><th></th><th>Degrees</th><th>Radians ✨</th></tr>
+            <tr><td>Arc Length</td><td>(θ/360) × 2πr</td><td class="hl">s = rθ</td></tr>
+            <tr><td>Sector Area</td><td>(θ/360) × πr²</td><td class="hl">A = ½r²θ</td></tr>
+        </table>
+        </div>
+        <p style="margin-top:.7rem">No more 360's — just multiply!</p>
+    </div>
+    <div class="tip-box"><strong>💡 Exam tip:</strong> If a question gives angle in <b>radians</b>, use radian formulas. If in <b>degrees</b>, use degree formulas. Always match your calculator mode!</div>
+
+    <div class="nav-bottom">
+        <button class="btn btn-secondary" onclick="go('overview')">← Overview</button>
+        <button class="btn btn-primary" onclick="go('arc-length')">Arc Length →</button>
+    </div>
+</div>
+
+<!-- ==================== ARC LENGTH ==================== -->
+<div class="section" id="arc-length">
+    <h2>📏 Arc Length</h2>
+    <div class="card">
+        <h3>What is an Arc?</h3>
+        <p>An <b>arc</b> is part of the circumference. Think: "What <b>fraction</b> of the full circumference do I want?"</p>
+    </div>
+
+    <div class="formula-box">Arc Length = (θ / 360°) × 2πr<br><small>θ in degrees</small></div>
+    <div class="formula-box rad">s = rθ<br><small>θ in radians — much simpler!</small></div>
+
+    <h3>🎮 Interactive Demo</h3>
+    <div class="interactive-demo">
+        <canvas id="arcCanvas" width="300" height="300"></canvas>
+        <div class="demo-controls">
+            <div class="control-group"><label>Angle θ: <span class="vd" id="arAV">120</span>°</label><input type="range" id="arAS" min="1" max="360" value="120" oninput="demoArc()"></div>
+            <div class="control-group"><label>Radius r: <span class="vd" id="arRV">7</span> cm</label><input type="range" id="arRS" min="1" max="20" value="7" oninput="demoArc()"></div>
+        </div>
+        <div class="demo-result">
+            <div class="demo-result-item"><div class="lb">Fraction</div><div class="vl" id="arFr">1/3</div></div>
+            <div class="demo-result-item"><div class="lb">θ in radians</div><div class="vl" id="arRd">2.094</div></div>
+            <div class="demo-result-item"><div class="lb">Arc Length</div><div class="vl" id="arRes">14.66 cm</div></div>
+        </div>
+    </div>
+
+    <h3>✍️ Worked Example</h3>
+    <div class="question-block">
+        <div class="question-text">Find the arc length of a sector with radius <b>7 cm</b> and angle <b>120°</b> (3 s.f.).</div>
+        <div class="solution show">
+            <h4>✅ Using Degrees</h4>
+            <div class="step"><b>Step 1:</b> Arc = (120/360) × 2π(7) = ⅓ × 14π</div>
+            <div class="step"><b>Step 2:</b> = 14π/3 = 14.661…</div>
+            <div class="final-answer">Arc Length = 14.7 cm</div>
+        </div>
+        <div class="solution show rad-sol">
+            <h4>✅ Using Radians</h4>
+            <div class="step"><b>Step 1:</b> Convert: 120° = 120 × π/180 = 2π/3 rad</div>
+            <div class="step"><b>Step 2:</b> s = rθ = 7 × 2π/3 = 14π/3 = 14.661…</div>
+            <div class="final-answer">Arc Length = 14.7 cm ✓ Same answer!</div>
+        </div>
+    </div>
+
+    <h3>Perimeter of a Sector</h3>
+    <div class="formula-box">Perimeter of Sector = Arc Length + 2r</div>
+    <div class="confusion-alert"><strong>⚠️ Common Mistake</strong>Don't forget the <b>two radii</b> when finding the perimeter of a sector!</div>
+
+    <div class="nav-bottom">
+        <button class="btn btn-secondary" onclick="go('radians')">← Radians</button>
+        <button class="btn btn-primary" onclick="go('sector')">Sector Area →</button>
+    </div>
+</div>
+
+<!-- ==================== SECTOR AREA ==================== -->
+<div class="section" id="sector">
+    <h2>🔵 Sector Area</h2>
+    <div class="card">
+        <h3>What is a Sector?</h3>
+        <p>A <b>sector</b> is the region enclosed by two radii and an arc — like a pizza slice.</p>
+        <p style="margin-top:.3rem"><b>Minor sector</b> (θ &lt; 180°) · <b>Major sector</b> (θ &gt; 180°)</p>
+    </div>
+
+    <div class="formula-box">Sector Area = (θ / 360°) × πr²<br><small>θ in degrees</small></div>
+    <div class="formula-box rad">A = ½r²θ<br><small>θ in radians</small></div>
+
+    <h3>🎮 Interactive Demo</h3>
+    <div class="interactive-demo">
+        <canvas id="secCanvas" width="300" height="300"></canvas>
+        <div class="demo-controls">
+            <div class="control-group"><label>Angle θ: <span class="vd" id="scAV">90</span>°</label><input type="range" id="scAS" min="1" max="360" value="90" oninput="demoSec()"></div>
+            <div class="control-group"><label>Radius r: <span class="vd" id="scRV">10</span> cm</label><input type="range" id="scRS" min="1" max="20" value="10" oninput="demoSec()"></div>
+        </div>
+        <div class="demo-result">
+            <div class="demo-result-item"><div class="lb">Fraction</div><div class="vl" id="scFr">1/4</div></div>
+            <div class="demo-result-item"><div class="lb">θ in radians</div><div class="vl" id="scRd">1.571</div></div>
+            <div class="demo-result-item"><div class="lb">Sector Area</div><div class="vl" id="scRes">78.54 cm²</div></div>
+        </div>
+    </div>
+
+    <h3>✍️ Worked Example</h3>
+    <div class="question-block">
+        <div class="question-text">A sector has area <b>30 cm²</b> and angle <b>48°</b>. Find the radius (3 s.f.).</div>
+        <div class="solution show">
+            <h4>✅ Solution</h4>
+            <div class="step"><b>1:</b> 30 = (48/360) × πr² = (2/15)πr²</div>
+            <div class="step"><b>2:</b> r² = 30 × 15/(2π) = 225/π</div>
+            <div class="step"><b>3:</b> r = √(225/π) = 15/√π = 8.462…</div>
+            <div class="final-answer">r = 8.46 cm (3 s.f.)</div>
+        </div>
+    </div>
+    <div class="confusion-alert"><strong>⚠️ Common Mistake</strong>When finding radius from area, remember to <b>square root</b> at the end!</div>
+
+    <div class="nav-bottom">
+        <button class="btn btn-secondary" onclick="go('arc-length')">← Arc Length</button>
+        <button class="btn btn-primary" onclick="go('segment')">Segment →</button>
+    </div>
+</div>
+
+<!-- ==================== SEGMENT ==================== -->
+<div class="section" id="segment">
+    <h2>🌙 Segment Area</h2>
+    <div class="card">
+        <h3>What is a Segment?</h3>
+        <p>A <b>segment</b> is the region between a <b>chord</b> and the <b>arc</b>.</p>
+        <p style="margin-top:.3rem;font-size:1.08rem;font-weight:bold;color:var(--secondary)">Segment = Sector − Triangle</p>
+    </div>
+
+    <div class="formula-box">Segment Area = (θ/360) × πr² − ½r² sin θ<br><small>θ in degrees</small></div>
+    <div class="formula-box rad">Segment Area = ½r²(θ − sin θ)<br><small>θ in radians</small></div>
+
+    <div class="tip-box">
+        <strong>💡 Where does ½r² sin θ come from?</strong><br>
+        The triangle is formed by the two radii (both length r) and the chord, with the included angle θ.<br>
+        Using <b>Area = ½ab sin C</b>: Area = ½ × r × r × sin θ = <b>½r² sin θ</b>.
+    </div>
+
+    <h3>🎮 Interactive Demo</h3>
+    <div class="interactive-demo">
+        <canvas id="segCanvas" width="300" height="300"></canvas>
+        <div class="demo-controls">
+            <div class="control-group"><label>Angle θ: <span class="vd" id="sgAV">90</span>°</label><input type="range" id="sgAS" min="10" max="350" value="90" oninput="demoSeg()"></div>
+            <div class="control-group"><label>Radius r: <span class="vd" id="sgRV">8</span> cm</label><input type="range" id="sgRS" min="2" max="20" value="8" oninput="demoSeg()"></div>
+        </div>
+        <div class="demo-result">
+            <div class="demo-result-item"><div class="lb">Sector Area</div><div class="vl" id="sgSec">50.27</div></div>
+            <div class="demo-result-item"><div class="lb">Triangle Area</div><div class="vl" id="sgTri">32.00</div></div>
+            <div class="demo-result-item"><div class="lb" style="color:var(--secondary);font-weight:bold">Segment</div><div class="vl" style="color:var(--secondary)" id="sgRes">18.27</div></div>
+        </div>
+    </div>
+
+    <h3>✍️ Worked Example</h3>
+    <div class="question-block">
+        <div class="question-text">Find the area of the minor segment: radius <b>12 cm</b>, angle <b>60°</b> (3 s.f.).</div>
+        <div class="solution show">
+            <h4>✅ Solution</h4>
+            <div class="step"><b>Sector:</b> (60/360) × π(144) = 24π = 75.398</div>
+            <div class="step"><b>Triangle:</b> ½(12)(12)sin60° = 72 × (√3/2) = 36√3 = 62.354</div>
+            <div class="step"><b>Segment:</b> 75.398 − 62.354 = 13.044</div>
+            <div class="final-answer">Segment Area = 13.0 cm² (3 s.f.)</div>
+        </div>
+    </div>
+
+    <h3>Perimeter of a Segment</h3>
+    <div class="card"><p>Perimeter of segment = <b>arc length + chord length</b>. You can find the chord length by applying the <b>cosine rule</b> to the triangle formed by the two radii and the chord (see the Triangles section).</p></div>
+
+    <div class="nav-bottom">
+        <button class="btn btn-secondary" onclick="go('sector')">← Sector</button>
+        <button class="btn btn-primary" onclick="go('triangles')">Triangles in Circles →</button>
+    </div>
+</div>
+
+<!-- ==================== TRIANGLES IN CIRCLES ==================== -->
+<div class="section" id="triangles">
+    <h2>📐 Triangles in Circles</h2>
+
+    <div class="card">
+        <h3>The Key Insight</h3>
+        <p>Two radii and a chord always form a <b>triangle</b>. Since both radii equal r, it's an <b>isosceles triangle</b>. You can solve it using the same two formulas you already know for non-right-angled triangles.</p>
+    </div>
+
+    <h3>The Two Formulas You Need</h3>
+    <div class="formula-box general">
+        <b>Cosine Rule:</b> &nbsp; a² = b² + c² − 2bc cos A
+        <br><small>Use to find a side (given 2 sides &amp; included angle) or an angle (given 3 sides)</small>
+    </div>
+    <div class="formula-box general">
+        <b>Area of Triangle:</b> &nbsp; Area = ½ ab sin C
+        <br><small>Use when you know 2 sides and the included angle</small>
+    </div>
+
+    <div class="tip-box">
+        <strong>💡 How this connects to circles:</strong><br>
+        In the triangle formed by two radii and a chord:<br>
+        • Two of the sides are <b>r</b> (radii)<br>
+        • The included angle is <b>θ</b> (angle at center)<br>
+        • The third side is the <b>chord</b><br>
+        Just substitute into the general formulas — no special formula needed!
+    </div>
+
+    <h3>🎮 Interactive Demo</h3>
+    <div class="interactive-demo">
+        <canvas id="triCanvas" width="320" height="320"></canvas>
+        <div class="demo-controls">
+            <div class="control-group"><label>Angle θ: <span class="vd" id="trAV">120</span>°</label><input type="range" id="trAS" min="10" max="350" value="120" oninput="demoTri()"></div>
+            <div class="control-group"><label>Radius r: <span class="vd" id="trRV">10</span> cm</label><input type="range" id="trRS" min="2" max="20" value="10" oninput="demoTri()"></div>
+        </div>
+        <div class="demo-result">
+            <div class="demo-result-item"><div class="lb">Cosine Rule Working</div><div class="vl" id="trWork" style="font-size:.82rem">—</div></div>
+            <div class="demo-result-item"><div class="lb">Chord Length</div><div class="vl" id="trChord">17.32 cm</div></div>
+            <div class="demo-result-item"><div class="lb">△ Area (½r²sinθ)</div><div class="vl" id="trArea">43.30 cm²</div></div>
+        </div>
+    </div>
+
+    <h3>✍️ Worked Example 1 — Finding the Chord</h3>
+    <div class="question-block">
+        <div class="question-text">O is the center. OA = OB = <b>10 cm</b>. ∠AOB = <b>120°</b>. Find chord AB.</div>
+        <div class="solution show">
+            <h4>✅ Solution (Cosine Rule)</h4>
+            <div class="step"><b>Identify:</b> In △OAB: OA = 10, OB = 10, ∠AOB = 120°. Find AB.</div>
+            <div class="step"><b>Cosine Rule:</b> AB² = OA² + OB² − 2(OA)(OB)cos∠AOB</div>
+            <div class="step"><b>Substitute:</b> AB² = 10² + 10² − 2(10)(10)cos120°</div>
+            <div class="step"><b>Calculate:</b> = 200 − 200(−0.5) = 200 + 100 = 300</div>
+            <div class="step"><b>Square root:</b> AB = √300 = 10√3 = 17.32…</div>
+            <div class="final-answer">AB = 17.3 cm (3 s.f.)</div>
+        </div>
+    </div>
+
+    <h3>✍️ Worked Example 2 — Finding the Angle</h3>
+    <div class="question-block">
+        <div class="question-text">OA = OB = <b>10 cm</b>. Chord AB = <b>10 cm</b>. Find ∠AOB.</div>
+        <div class="solution show">
+            <h4>✅ Solution (Cosine Rule rearranged)</h4>
+            <div class="step"><b>Rearrange:</b> cos A = (b² + c² − a²) / (2bc)</div>
+            <div class="step"><b>Substitute:</b> cos∠AOB = (10² + 10² − 10²) / (2 × 10 × 10)</div>
+            <div class="step"><b>Simplify:</b> = 100/200 = 0.5</div>
+            <div class="step"><b>Solve:</b> ∠AOB = cos⁻¹(0.5) = 60°</div>
+            <div class="final-answer">∠AOB = 60° (an equilateral triangle!)</div>
+        </div>
+    </div>
+
+    <h3>✍️ Worked Example 3 — Triangle Area in a Circle</h3>
+    <div class="question-block">
+        <div class="question-text">A circle has radius <b>8 cm</b>. Two radii form an angle of <b>150°</b>. Find the area of the triangle formed.</div>
+        <div class="solution show">
+            <h4>✅ Solution (½ab sin C)</h4>
+            <div class="step"><b>Identify:</b> a = 8, b = 8, C = 150°</div>
+            <div class="step"><b>Area:</b> = ½ × 8 × 8 × sin150°</div>
+            <div class="step"><b>Calculate:</b> = 32 × 0.5 = 16</div>
+            <div class="final-answer">Area = 16 cm²</div>
+        </div>
+    </div>
+
+    <div class="confusion-alert">
+        <strong>⚠️ Common Mistake</strong>
+        When the angle is obtuse (> 90°), <b>cos θ is negative</b>. This means −2bc cos θ becomes <b>positive</b>, making c² larger. Don't accidentally drop the negative!
+    </div>
+
+    <div class="tip-box">
+        <strong>💡 Cosine Rule — which form to use?</strong>
+        <ul>
+            <li><b>Finding a side:</b> a² = b² + c² − 2bc cos A</li>
+            <li><b>Finding an angle:</b> cos A = (b² + c² − a²) / (2bc)</li>
+        </ul>
+    </div>
+
+    <div class="nav-bottom">
+        <button class="btn btn-secondary" onclick="go('segment')">← Segment</button>
+        <button class="btn btn-primary" onclick="go('theorems')">Circle Theorems →</button>
+    </div>
+</div>
+
+<!-- ==================== CIRCLE THEOREMS ==================== -->
+<div class="section" id="theorems">
+    <h2>📏 Circle Theorems</h2>
+    <p style="margin-bottom:1.2rem">Always <b>state the theorem</b> in your working for full marks.</p>
+
+    <div class="theorem-card">
+        <canvas id="t1" width="160" height="160"></canvas>
+        <div class="theorem-info"><span class="theorem-tag">Theorem 1</span><h4>Angle at Center = 2 × Angle at Circumference</h4><p>The angle subtended by an arc at the center is <b>twice</b> the angle at the circumference (same arc).</p><div class="formula-box" style="text-align:left;font-size:.92rem;margin-top:.5rem">∠AOB = 2 × ∠ACB</div></div>
+    </div>
+    <div class="theorem-card">
+        <canvas id="t2" width="160" height="160"></canvas>
+        <div class="theorem-info"><span class="theorem-tag">Theorem 2</span><h4>Angle in a Semicircle = 90°</h4><p>Angle subtended by a <b>diameter</b> at the circumference = <b>90°</b>.</p><p style="color:var(--gray);font-size:.82rem;margin-top:.2rem">Special case: center angle = 180°, so circumference angle = 90°.</p></div>
+    </div>
+    <div class="theorem-card">
+        <canvas id="t3" width="160" height="160"></canvas>
+        <div class="theorem-info"><span class="theorem-tag">Theorem 3</span><h4>Angles in Same Segment are Equal</h4><p>Angles subtended by the same arc at the circumference (same side) are <b>equal</b>.</p><div class="formula-box" style="text-align:left;font-size:.92rem;margin-top:.5rem">∠ACB = ∠ADB</div></div>
+    </div>
+    <div class="theorem-card">
+        <canvas id="t4" width="160" height="160"></canvas>
+        <div class="theorem-info"><span class="theorem-tag">Theorem 4</span><h4>Opposite Angles of Cyclic Quad = 180°</h4><p>If all 4 vertices lie on the circle, opposite angles are <b>supplementary</b>.</p><div class="formula-box" style="text-align:left;font-size:.92rem;margin-top:.5rem">∠A + ∠C = 180°, &nbsp; ∠B + ∠D = 180°</div></div>
+    </div>
+    <div class="theorem-card">
+        <canvas id="t5" width="160" height="160"></canvas>
+        <div class="theorem-info"><span class="theorem-tag">Theorem 5</span><h4>Tangent ⊥ Radius</h4><p>A tangent is <b>perpendicular</b> to the radius at the point of contact. Tangents from an external point are <b>equal in length</b>.</p></div>
+    </div>
+    <div class="confusion-alert"><strong>⚠️ Exam Tip</strong>Always write: "∠ACB = 90° <b>(angle in semicircle)</b>" — naming the theorem earns you marks!</div>
+
+    <div class="nav-bottom">
+        <button class="btn btn-secondary" onclick="go('triangles')">← Triangles</button>
+        <button class="btn btn-primary" onclick="go('practice')">Practice →</button>
+    </div>
+</div>
+
+<!-- ==================== PRACTICE ==================== -->
+<div class="section" id="practice">
+    <h2>✏️ Practice Questions</h2>
+    <p>12 exam-style questions — degrees, radians, and cosine rule. Enter your answer and check.</p>
+
+    <div class="score-display">
+        <div class="sn" id="scoreN">0 / 12</div>
+        <div class="sl">Questions Solved</div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="qFill" style="width:0%"></div></div>
+
+    <!-- Q1 -->
+    <div class="question-block">
+        <div class="question-header"><div style="display:flex;align-items:center;gap:.7rem"><div class="question-number">1</div><span class="badge badge-deg">Arc · Degrees</span></div><span class="difficulty easy">Easy</span></div>
+        <div class="question-text">Find the arc length of a sector with radius <b>14 cm</b> and angle <b>90°</b>. Give your answer in terms of π.</div>
+        <div class="answer-input-group"><input type="text" id="a1" placeholder="e.g. 7π"><button class="btn btn-primary btn-sm" onclick="chk(1)">Check</button><button class="btn btn-secondary btn-sm" onclick="sol(1)">Solution</button></div>
+        <div class="feedback" id="f1"></div>
+        <div class="solution" id="s1"><h4>✅ Solution</h4><div class="step">Arc = (90/360) × 2π(14) = ¼ × 28π = 7π</div><div class="final-answer">Arc Length = 7π cm</div></div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question-block">
+        <div class="question-header"><div style="display:flex;align-items:center;gap:.7rem"><div class="question-number">2</div><span class="badge badge-rad">Arc · Radians</span></div><span class="difficulty easy">Easy</span></div>
+        <div class="question-text">A sector has radius <b>9 cm</b> and subtends <b>2.4 radians</b>. Find the arc length.</div>
+        <div class="answer-input-group"><input type="number" id="a2" step="0.1" placeholder="cm"><button class="btn btn-primary btn-sm" onclick="chk(2)">Check</button><button class="btn btn-secondary btn-sm" onclick="sol(2)">Solution</button></div>
+        <div class="feedback" id="f2"></div>
+        <div class="solution" id="s2"><h4>✅ Solution</h4><div class="step">s = rθ = 9 × 2.4 = 21.6</div><div class="final-answer">Arc Length = 21.6 cm</div></div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question-block">
+        <div class="question-header"><div style="display:flex;align-items:center;gap:.7rem"><div class="question-number">3</div><span class="badge badge-deg">Sector · Degrees</span></div><span class="difficulty easy">Easy</span></div>
+        <div class="question-text">Find the area of a sector with radius <b>10 cm</b> and angle <b>72°</b> (3 s.f.).</div>
+        <div class="answer-input-group"><input type="number" id="a3" step="0.1" placeholder="cm²"><button class="btn btn-primary btn-sm" onclick="chk(3)">Check</button><button class="btn btn-secondary btn-sm" onclick="sol(3)">Solution</button></div>
+        <div class="feedback" id="f3"></div>
+        <div class="solution" id="s3"><h4>✅ Solution</h4><div class="step">(72/360) × π(100) = ⅕ × 100π = 20π = 62.83…</div><div class="final-answer">Area = 62.8 cm² (3 s.f.)</div></div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="question-block">
+        <div class="question-header"><div style="display:flex;align-items:center;gap:.7rem"><div class="question-number">4</div><span class="badge badge-rad">Sector · Radians</span></div><span class="difficulty easy">Easy</span></div>
+        <div class="question-text">A sector has radius <b>6 cm</b> and angle <b>1.5 rad</b>. Find the area.</div>
+        <div class="answer-input-group"><input type="number" id="a4" step="0.1" placeholder="cm²"><button class="btn btn-primary btn-sm" onclick="chk(4)">Check</button><button class="btn btn-secondary btn-sm" onclick="sol(4)">Solution</button></div>
+        <div class="feedback" id="f4"></div>
+        <div class="solution" id="s4"><h4>✅ Solution</h4><div class="step">A = ½r²θ = ½(36)(1.5) = 27</div><div class="final-answer">Area = 27 cm²</div></div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="question-block">
+        <div class="question-header"><div style="display:flex;align-items:center;gap:.7rem"><div class="question-number">5</div><span class="badge badge-deg">Perimeter</span></div><span class="difficulty medium">Medium</span></div>
+        <div class="question-text">Find the perimeter of a sector with radius <b>5 cm</b> and angle <b>144°</b> (3 s.f.).</div>
+        <div class="answer-input-group"><input type="number" id="a5" step="0.1" placeholder="cm"><button class="btn btn-primary btn-sm" onclick="chk(5)">Check</button><button class="btn btn-secondary btn-sm" onclick="sol(5)">Solution</button></div>
+        <div class="feedback" id="f5"></div>
+        <div class="solution" id="s5"><h4>✅ Solution</h4><div class="step">Arc = (144/360)×2π(5) = ⅖ × 10π = 4π = 12.566</div><div class="step">Perimeter = arc + 2r = 12.566 + 10 = 22.566</div><div class="final-answer">Perimeter = 22.6 cm (3 s.f.)</div></div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="question-block">
+        <div class="question-header"><div style="display:flex;align-items:center;gap:.7rem"><div class="question-number">6</div><span class="badge badge-warning">Segment</span></div><span class="difficulty medium">Medium</span></div>
+        <div class="question-text">Find the area of the minor segment: radius <b>8 cm</b>, angle <b>90°</b> (3 s.f.).</div>
+        <div class="answer-input-group"><input type="number" id="a6" step="0.1" placeholder="cm²"><button class="btn btn-primary btn-sm" onclick="chk(6)">Check</button><button class="btn btn-secondary btn-sm" onclick="sol(6)">Solution</button></div>
+        <div class="feedback" id="f6"></div>
+        <div class="solution" id="s6"><h4>✅ Solution</h4><div class="step">Sector = (90/360)×π(64) = 16π = 50.265</div><div class="step">Triangle = ½(8)(8)sin90° = 32</div><div class="step">Segment = 50.265 − 32 = 18.265</div><div class="final-answer">Segment = 18.3 cm² (3 s.f.)</div></div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="question-block">
+        <div class="question-header"><div style="display:flex;align-items:center;gap:.7rem"><div class="question-number">7</div><span class="badge badge-rad">Segment · Radians</span></div><span class="difficulty hard">Hard</span></div>
+        <div class="question-text">Find the area of the minor segment: radius <b>15 cm</b>, angle <b>2π/3 radians</b> (3 s.f.).</div>
+        <div class="answer-input-group"><input type="number" id="a7" step="0.1" placeholder="cm²"><button class="btn btn-primary btn-sm" onclick="chk(7)">Check</button><button class="btn btn-secondary btn-sm" onclick="sol(7)">Solution</button></div>
+        <div class="feedback" id="f7"></div>
+        <div class="solution" id="s7"><h4>✅ Solution (radian formula)</h4><div class="step">θ = 2π/3 ≈ 2.0944 rad (= 120°)</div><div class="step">Segment = ½r²(θ − sinθ) = ½(225)(2.0944 − sin120°)</div><div class="step">= 112.5 × (2.0944 − 0.8660) = 112.5 × 1.2284 = 138.2</div><div class="final-answer">Segment = 138 cm² (3 s.f.)</div></div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="question-block">
+        <div class="question-header"><div style="display:flex;align-items:center;gap:.7rem"><div class="question-number">8</div><span class="badge badge-deg">Cosine Rule</span></div><span class="difficulty medium">Medium</span></div>
+        <div class="question-text">O is the center. OA = OB = <b>10 cm</b>. ∠AOB = <b>120°</b>. Using the cosine rule, find chord AB (3 s.f.).</div>
+        <div class="answer-input-group"><input type="number" id="a8" step="0.1" placeholder="cm"><button class="btn btn-primary btn-sm" onclick="chk(8)">Check</button><button class="btn btn-secondary btn-sm" onclick="sol(8)">Solution</button></div>
+        <div class="feedback" id="f8"></div>
+        <div class="solution" id="s8"><h4>✅ Solution</h4><div class="step">AB² = OA² + OB² − 2(OA)(OB)cos120°</div><div class="step">= 100 + 100 − 200(−0.5) = 200 + 100 = 300</div><div class="step">AB = √300 = 10√3 = 17.32…</div><div class="final-answer">AB = 17.3 cm (3 s.f.)</div></div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="question-block">
+        <div class="question-header"><div style="display:flex;align-items:center;gap:.7rem"><div class="question-number">9</div><span class="badge badge-deg">Cosine Rule</span></div><span class="difficulty medium">Medium</span></div>
+        <div class="question-text">OA = OB = <b>10 cm</b> (radii). Chord AB = <b>10 cm</b>. Find ∠AOB.</div>
+        <div class="answer-input-group"><input type="number" id="a9" step="0.1" placeholder="degrees"><button class="btn btn-primary btn-sm" onclick="chk(9)">Check</button><button class="btn btn-secondary btn-sm" onclick="sol(9)">Solution</button></div>
+        <div class="feedback" id="f9"></div>
+        <div class="solution" id="s9"><h4>✅ Solution</h4><div class="step">cos∠AOB = (10² + 10² − 10²)/(2 × 10 × 10)</div><div class="step">= 100/200 = 0.5</div><div class="step">∠AOB = cos⁻¹(0.5) = 60°</div><div class="final-answer">∠AOB = 60°</div></div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="question-block">
+        <div class="question-header"><div style="display:flex;align-items:center;gap:.7rem"><div class="question-number">10</div><span class="badge badge-rad">Theorem</span></div><span class="difficulty easy">Easy</span></div>
+        <div class="question-text">O is the center. ∠AOB = <b>130°</b>. C is on the major arc. Find ∠ACB.</div>
+        <div class="answer-input-group"><input type="number" id="a10" step="0.1" placeholder="degrees"><button class="btn btn-primary btn-sm" onclick="chk(10)">Check</button><button class="btn btn-secondary btn-sm" onclick="sol(10)">Solution</button></div>
+        <div class="feedback" id="f10"></div>
+        <div class="solution" id="s10"><h4>✅ Solution</h4><div class="step">∠ACB = ∠AOB ÷ 2 = 130° ÷ 2 (angle at center = 2 × angle at circumference)</div><div class="final-answer">∠ACB = 65°</div></div>
+    </div>
+
+    <!-- Q11 -->
+    <div class="question-block">
+        <div class="question-header"><div style="display:flex;align-items:center;gap:.7rem"><div class="question-number">11</div><span class="badge badge-rad">Theorem</span></div><span class="difficulty medium">Medium</span></div>
+        <div class="question-text">AB is a diameter. C is on the circumference. ∠BAC = <b>35°</b>. Find ∠ABC.</div>
+        <div class="answer-input-group"><input type="number" id="a11" step="0.1" placeholder="degrees"><button class="btn btn-primary btn-sm" onclick="chk(11)">Check</button><button class="btn btn-secondary btn-sm" onclick="sol(11)">Solution</button></div>
+        <div class="feedback" id="f11"></div>
+        <div class="solution" id="s11"><h4>✅ Solution</h4><div class="step">∠ACB = 90° (angle in semicircle)</div><div class="step">35° + ∠ABC + 90° = 180° (angle sum of triangle)</div><div class="step">∠ABC = 180° − 125° = 55°</div><div class="final-answer">∠ABC = 55°</div></div>
+    </div>
+
+    <!-- Q12 -->
+    <div class="question-block">
+        <div class="question-header"><div style="display:flex;align-items:center;gap:.7rem"><div class="question-number">12</div><span class="badge badge-rad">Theorem</span></div><span class="difficulty medium">Medium</span></div>
+        <div class="question-text">ABCD is a cyclic quadrilateral. ∠A = <b>110°</b>, ∠B = <b>75°</b>. Find ∠C and ∠D.</div>
+        <div class="answer-input-group"><span>∠C=</span><input type="number" id="a12c" step="1" placeholder="°" style="max-width:65px"><span>∠D=</span><input type="number" id="a12d" step="1" placeholder="°" style="max-width:65px"><button class="btn btn-primary btn-sm" onclick="chk(12)">Check</button><button class="btn btn-secondary btn-sm" onclick="sol(12)">Solution</button></div>
+        <div class="feedback" id="f12"></div>
+        <div class="solution" id="s12"><h4>✅ Solution</h4><div class="step">Opposite angles of cyclic quad sum to 180°</div><div class="step">∠C = 180° − 110° = 70°</div><div class="step">∠D = 180° − 75° = 105°</div><div class="final-answer">∠C = 70°, ∠D = 105°</div></div>
+    </div>
+
+    <div class="btn-group" style="justify-content:center;margin-top:1.3rem"><button class="btn btn-success" onclick="resetQ()">🔄 Reset All</button></div>
+    <div class="nav-bottom"><button class="btn btn-secondary" onclick="go('theorems')">← Theorems</button><button class="btn btn-primary" onclick="go('calculator')">Calculator →</button></div>
+</div>
+
+<!-- ==================== CALCULATOR ==================== -->
+<div class="section" id="calculator">
+    <h2>🧮 Quick Calculator</h2>
+    <p>Enter known values to check your working. Toggle degrees/radians.</p>
+    <div class="calc-grid">
+        <div class="calc-card">
+            <h4>📏 Arc Length</h4>
+            <label>Angle θ:</label><input type="number" id="cAA" placeholder="e.g. 120" oninput="calc()">
+            <label><select id="cAM" onchange="calc()" style="max-width:110px;display:inline;margin-left:.2rem"><option value="d">Degrees</option><option value="r">Radians</option></select></label>
+            <label>Radius r (cm):</label><input type="number" id="cAR" placeholder="e.g. 7" oninput="calc()">
+            <div class="result" id="cARs">—</div>
+        </div>
+        <div class="calc-card">
+            <h4>🔵 Sector Area</h4>
+            <label>Angle θ:</label><input type="number" id="cSA" placeholder="e.g. 72" oninput="calc()">
+            <label><select id="cSM" onchange="calc()" style="max-width:110px;display:inline;margin-left:.2rem"><option value="d">Degrees</option><option value="r">Radians</option></select></label>
+            <label>Radius r (cm):</label><input type="number" id="cSR" placeholder="e.g. 10" oninput="calc()">
+            <div class="result" id="cSRs">—</div>
+        </div>
+        <div class="calc-card">
+            <h4>🌙 Segment Area</h4>
+            <label>Angle θ:</label><input type="number" id="cGA" placeholder="e.g. 90" oninput="calc()">
+            <label><select id="cGM" onchange="calc()" style="max-width:110px;display:inline;margin-left:.2rem"><option value="d">Degrees</option><option value="r">Radians</option></select></label>
+            <label>Radius r (cm):</label><input type="number" id="cGR" placeholder="e.g. 8" oninput="calc()">
+            <div class="result" id="cGRs">—</div>
+        </div>
+        <div class="calc-card">
+            <h4>📐 Cosine Rule (find side)</h4>
+            <label>Side b:</label><input type="number" id="cCb" placeholder="e.g. 10" oninput="calc()">
+            <label>Side c:</label><input type="number" id="cCc" placeholder="e.g. 10" oninput="calc()">
+            <label>Included angle A (°):</label><input type="number" id="cCa" placeholder="e.g. 120" oninput="calc()">
+            <div class="result" id="cCRs">—</div>
+        </div>
+        <div class="calc-card">
+            <h4>📐 ½ab sin C (triangle area)</h4>
+            <label>Side a:</label><input type="number" id="cTa" placeholder="e.g. 10" oninput="calc()">
+            <label>Side b:</label><input type="number" id="cTb" placeholder="e.g. 10" oninput="calc()">
+            <label>Included angle C (°):</label><input type="number" id="cTc" placeholder="e.g. 120" oninput="calc()">
+            <div class="result" id="cTRs">—</div>
+        </div>
+    </div>
+    <div class="nav-bottom"><button class="btn btn-secondary" onclick="go('practice')">← Practice</button><button class="btn btn-primary" onclick="go('tracker')">Tracker →</button></div>
+</div>
+
+<!-- ==================== TRACKER ==================== -->
+<div class="section" id="tracker">
+    <h2>📅 7-Day Study Plan</h2>
+    <p>Click each day to mark complete. Progress is saved automatically.</p>
+    <div class="progress-bar"><div class="progress-fill" id="tFill" style="width:0%"></div></div>
+    <p style="text-align:center;color:var(--gray);margin-bottom:1rem" id="tTxt">0 of 7 days completed</p>
+    <div class="study-plan">
+        <div class="day-card" id="d1" onclick="togD(1)"><div class="day-header"><span class="day-number">Day 1 — Radians &amp; Arc Length</span><span class="day-time">⏱ 30 min</span></div><p>Radians section + Arc Length demos. Do Q1 &amp; Q2.</p></div>
+        <div class="day-card" id="d2" onclick="togD(2)"><div class="day-header"><span class="day-number">Day 2 — Sector Area</span><span class="day-time">⏱ 30 min</span></div><p>Sector Area (deg &amp; rad). Do Q3 &amp; Q4.</p></div>
+        <div class="day-card" id="d3" onclick="togD(3)"><div class="day-header"><span class="day-number">Day 3 — Segment Area</span><span class="day-time">⏱ 40 min</span></div><p>Segment area. Do Q5, Q6 &amp; Q7.</p></div>
+        <div class="day-card" id="d4" onclick="togD(4)"><div class="day-header"><span class="day-number">Day 4 — Triangles &amp; Cosine Rule</span><span class="day-time">⏱ 35 min</span></div><p>Triangles in circles. Do Q8 &amp; Q9.</p></div>
+        <div class="day-card" id="d5" onclick="togD(5)"><div class="day-header"><span class="day-number">Day 5 — Circle Theorems</span><span class="day-time">⏱ 40 min</span></div><p>All 5 theorems. Do Q10, Q11 &amp; Q12.</p></div>
+        <div class="day-card" id="d6" onclick="togD(6)"><div class="day-header"><span class="day-number">Day 6 — Mixed Practice</span><span class="day-time">⏱ 45 min</span></div><p>Redo all 12 questions without solutions.</p></div>
+        <div class="day-card" id="d7" onclick="togD(7)"><div class="day-header"><span class="day-number">Day 7 — Final Review</span><span class="day-time">⏱ 30 min</span></div><p>Timed practice. Formula review. You're ready! 🎉</p></div>
+    </div>
+    <div class="btn-group" style="justify-content:center;margin-top:1.3rem"><button class="btn btn-success" onclick="resetT()">🔄 Reset Progress</button></div>
+    <div class="nav-bottom"><button class="btn btn-secondary" onclick="go('calculator')">← Calculator</button><button class="btn btn-primary" onclick="go('overview')">🏠 Overview</button></div>
+</div>
+
+</main>
+
+<!-- ======================== JAVASCRIPT ======================== -->
+<script>
+const PI=Math.PI,D2R=d=>d*PI/180,GCD=(a,b)=>b?GCD(b,a%b):a;
+const ST={solved:new Set(),days:new Set()};
+
+// ===== NAV =====
+function toggleMobileMenu(){document.getElementById('navLinks').classList.toggle('show')}
+function go(id){
+    document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+    const t=document.getElementById(id);if(t)t.classList.add('active');
+    document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('active',a.dataset.s===id));
+    document.getElementById('navLinks').classList.remove('show');
+    window.scrollTo({top:0,behavior:'smooth'});
+    setTimeout(()=>{
+        const m={radians:demoRad,'arc-length':demoArc,sector:demoSec,segment:demoSeg,triangles:demoTri,theorems:drawThm};
+        if(m[id])m[id]();
+    },60);
+}
+
+// ===== DRAW HELPERS =====
+function CL(c){const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);return x}
+function DOT(x,a,b,r,c){x.beginPath();x.arc(a,b,r||3,0,2*PI);x.fillStyle=c||'#1e293b';x.fill()}
+function LBL(x,t,a,b,c,f){x.fillStyle=c||'#1e293b';x.font=f||'bold 12px Segoe UI';x.textAlign='center';x.textBaseline='middle';x.fillText(t,a,b)}
+function LN(x,x1,y1,x2,y2,c,w,d){x.beginPath();if(d)x.setLineDash(d);else x.setLineDash([]);x.moveTo(x1,y1);x.lineTo(x2,y2);x.strokeStyle=c||'#1e293b';x.lineWidth=w||1.5;x.stroke();x.setLineDash([])}
+function ARC(x,cx,cy,r,sa,ea,c,w){x.beginPath();x.arc(cx,cy,r,sa,ea);x.strokeStyle=c;x.lineWidth=w;x.stroke()}
+
+// ===== RADIAN DEMO =====
+function buildGrid(){
+    const d=[[0,'0'],[30,'π/6'],[45,'π/4'],[60,'π/3'],[90,'π/2'],[120,'2π/3'],[135,'3π/4'],[150,'5π/6'],[180,'π'],[270,'3π/2'],[360,'2π']];
+    document.getElementById('angleGrid').innerHTML=d.map(v=>`<div class="angle-grid-item"><div class="dg">${v[0]}°</div><div class="rd">${v[1]}</div></div>`).join('');
+}
+function demoRad(){
+    const deg=+document.getElementById('radSlider').value;
+    document.getElementById('radDegV').textContent=deg;
+    const rad=D2R(deg);
+    document.getElementById('rdD').textContent=deg+'°';
+    document.getElementById('rdR').textContent=rad.toFixed(3)+' rad';
+    document.getElementById('rdP').textContent=(rad/PI).toFixed(3)+'π';
+    document.getElementById('rdA').textContent=rad.toFixed(3);
+    const hl=document.getElementById('radHL');
+    if(Math.abs(deg-57)<=2){hl.style.display='block';hl.style.background='#d1fae5';hl.style.color='#065f46';hl.textContent='🎯 ≈ 1 radian! The arc length equals the radius!'}
+    else if(Math.abs(deg-180)<=2){hl.style.display='block';hl.style.background='#ede9fe';hl.style.color='#7c3aed';hl.textContent='π radians = 180° (half turn)'}
+    else if(deg>=358){hl.style.display='block';hl.style.background='#dbeafe';hl.style.color='#2563eb';hl.textContent='2π radians = 360° (full turn)'}
+    else hl.style.display='none';
+    const c=document.getElementById('radCanvas'),x=CL(c),W=c.width,H=c.height,cx=W/2,cy=H/2,r=100,sa=-PI/2,ea=sa+rad;
+    ARC(x,cx,cy,r,0,2*PI,'#e2e8f0',2);
+    const ax=cx+r*Math.cos(sa),ay=cy+r*Math.sin(sa),bx=cx+r*Math.cos(ea),by=cy+r*Math.sin(ea);
+    LN(x,cx,cy,ax,ay,'#64748b',1.5,[5,5]);LN(x,cx,cy,bx,by,'#64748b',1.5,[5,5]);
+    ARC(x,cx,cy,r,sa,ea,'#7c3aed',5);
+    ARC(x,cx,cy,20,sa,ea,'#f59e0b',2);
+    const mid=sa+rad/2;
+    LBL(x,rad.toFixed(1)+' rad',cx+38*Math.cos(mid),cy+38*Math.sin(mid),'#f59e0b','11px Segoe UI');
+    LBL(x,'r',cx+(r/2+8)*Math.cos(sa-.15),cy+(r/2+8)*Math.sin(sa-.15),'#64748b','11px Segoe UI');
+    LBL(x,'s = rθ',cx+(r+20)*Math.cos(mid),cy+(r+20)*Math.sin(mid),'#7c3aed','bold 11px Segoe UI');
+    DOT(x,cx,cy,3);LBL(x,'O',cx-10,cy+10);
+    if(Math.abs(deg-57)<=2){ARC(x,cx,cy,r,sa,sa+1,'#10b981',6);LBL(x,'arc = r !',cx+55,cy+r-15,'#10b981','bold 12px Segoe UI')}
+}
+function cvDR(){const d=parseFloat(document.getElementById('cvD').value);if(isNaN(d))return;const r=D2R(d);document.getElementById('cvR').value=r.toFixed(4);document.getElementById('cvOut').textContent=d+'° = '+r.toFixed(4)+' rad = '+(r/PI).toFixed(4)+'π'}
+function cvRD(){const r=parseFloat(document.getElementById('cvR').value);if(isNaN(r))return;const d=r*180/PI;document.getElementById('cvD').value=d.toFixed(2);document.getElementById('cvOut').textContent=r.toFixed(4)+' rad = '+d.toFixed(2)+'°'}
+
+// ===== ARC DEMO =====
+function demoArc(){
+    const deg=+document.getElementById('arAS').value,rv=+document.getElementById('arRS').value;
+    document.getElementById('arAV').textContent=deg;document.getElementById('arRV').textContent=rv;
+    const rad=D2R(deg),arc=rv*rad,g=GCD(deg,360);
+    document.getElementById('arFr').textContent=(deg/g)+'/'+(360/g);
+    document.getElementById('arRd').textContent=rad.toFixed(3)+' rad';
+    document.getElementById('arRes').textContent=arc.toFixed(2)+' cm';
+    const c=document.getElementById('arcCanvas'),x=CL(c),cx=150,cy=150,r=Math.min(rv*6,115),sa=-PI/2,ea=sa+D2R(deg);
+    ARC(x,cx,cy,r,0,2*PI,'#e2e8f0',2);
+    LN(x,cx,cy,cx+r*Math.cos(sa),cy+r*Math.sin(sa),'#64748b',1.5,[5,5]);
+    LN(x,cx,cy,cx+r*Math.cos(ea),cy+r*Math.sin(ea),'#64748b',1.5,[5,5]);
+    ARC(x,cx,cy,r,sa,ea,'#2563eb',5);ARC(x,cx,cy,20,sa,ea,'#f59e0b',2);
+    const mid=sa+D2R(deg)/2;
+    LBL(x,deg+'°',cx+36*Math.cos(mid),cy+36*Math.sin(mid),'#f59e0b','11px Segoe UI');
+    DOT(x,cx,cy,3);LBL(x,'O',cx-10,cy+10);
+    LBL(x,'A',cx+(r+12)*Math.cos(sa),cy+(r+12)*Math.sin(sa),'#2563eb');
+    LBL(x,'B',cx+(r+12)*Math.cos(ea),cy+(r+12)*Math.sin(ea),'#2563eb');
+}
+
+// ===== SECTOR DEMO =====
+function demoSec(){
+    const deg=+document.getElementById('scAS').value,rv=+document.getElementById('scRS').value;
+    document.getElementById('scAV').textContent=deg;document.getElementById('scRV').textContent=rv;
+    const rad=D2R(deg),area=(deg/360)*PI*rv*rv,g=GCD(deg,360);
+    document.getElementById('scFr').textContent=(deg/g)+'/'+(360/g);
+    document.getElementById('scRd').textContent=rad.toFixed(3)+' rad';
+    document.getElementById('scRes').textContent=area.toFixed(2)+' cm²';
+    const c=document.getElementById('secCanvas'),x=CL(c),cx=150,cy=150,r=Math.min(rv*6,115),sa=-PI/2,ea=sa+rad;
+    ARC(x,cx,cy,r,0,2*PI,'#e2e8f0',2);
+    x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,r,sa,ea);x.closePath();
+    x.fillStyle='rgba(37,99,235,.2)';x.fill();x.strokeStyle='#2563eb';x.lineWidth=2;x.stroke();
+    ARC(x,cx,cy,20,sa,ea,'#f59e0b',2);
+    const mid=sa+rad/2;
+    LBL(x,deg+'°',cx+36*Math.cos(mid),cy+36*Math.sin(mid),'#f59e0b','11px Segoe UI');
+    LBL(x,'Sector',cx+(r*.45)*Math.cos(mid),cy+(r*.45)*Math.sin(mid),'#2563eb','bold 11px Segoe UI');
+    DOT(x,cx,cy,3);LBL(x,'O',cx-10,cy+10);
+}
+
+// ===== SEGMENT DEMO =====
+function demoSeg(){
+    const deg=+document.getElementById('sgAS').value,rv=+document.getElementById('sgRS').value;
+    document.getElementById('sgAV').textContent=deg;document.getElementById('sgRV').textContent=rv;
+    const rad=D2R(deg),sec=(deg/360)*PI*rv*rv,tri=.5*rv*rv*Math.sin(rad),seg=sec-tri;
+    document.getElementById('sgSec').textContent=sec.toFixed(2)+' cm²';
+    document.getElementById('sgTri').textContent=tri.toFixed(2)+' cm²';
+    document.getElementById('sgRes').textContent=Math.max(0,seg).toFixed(2)+' cm²';
+    const c=document.getElementById('segCanvas'),x=CL(c),cx=150,cy=150,r=Math.min(rv*6,115),sa=-PI/2,ea=sa+rad;
+    ARC(x,cx,cy,r,0,2*PI,'#e2e8f0',2);
+    const ax=cx+r*Math.cos(sa),ay=cy+r*Math.sin(sa),bx=cx+r*Math.cos(ea),by=cy+r*Math.sin(ea);
+    // triangle
+    x.beginPath();x.moveTo(cx,cy);x.lineTo(ax,ay);x.lineTo(bx,by);x.closePath();
+    x.fillStyle='rgba(245,158,11,.15)';x.fill();x.strokeStyle='#f59e0b';x.lineWidth=1.5;x.stroke();
+    // segment
+    x.beginPath();x.arc(cx,cy,r,sa,ea);x.lineTo(ax,ay);x.closePath();
+    x.fillStyle='rgba(124,58,237,.25)';x.fill();
+    ARC(x,cx,cy,r,sa,ea,'#7c3aed',4);LN(x,ax,ay,bx,by,'#7c3aed',2);
+    const mid=sa+rad/2;
+    LBL(x,'△',cx+(r*.3)*Math.cos(mid),cy+(r*.3)*Math.sin(mid),'#b45309','10px Segoe UI');
+    LBL(x,'Seg',cx+(r*.75)*Math.cos(mid),cy+(r*.75)*Math.sin(mid),'#7c3aed','bold 10px Segoe UI');
+    DOT(x,cx,cy,3);LBL(x,'O',cx-10,cy+10);
+}
+
+// ===== TRIANGLE DEMO =====
+function demoTri(){
+    const deg=+document.getElementById('trAS').value,rv=+document.getElementById('trRS').value;
+    document.getElementById('trAV').textContent=deg;document.getElementById('trRV').textContent=rv;
+    const rad=D2R(deg),cosV=Math.cos(rad),chord2=rv*rv+rv*rv-2*rv*rv*cosV,chord=Math.sqrt(Math.max(0,chord2)),triA=.5*rv*rv*Math.sin(rad);
+    document.getElementById('trWork').innerHTML='a²='+rv+'²+'+rv+'²−2('+rv+')('+rv+')cos'+deg+'°<br>= '+(2*rv*rv)+' − '+(2*rv*rv)+'('+cosV.toFixed(3)+') = '+chord2.toFixed(1);
+    document.getElementById('trChord').textContent=chord.toFixed(2)+' cm';
+    document.getElementById('trArea').textContent=Math.abs(triA).toFixed(2)+' cm²';
+    const c=document.getElementById('triCanvas'),x=CL(c),cx=160,cy=160,r=Math.min(rv*6,120),sa=-PI/2,ea=sa+rad;
+    ARC(x,cx,cy,r,0,2*PI,'#e2e8f0',2);
+    const ax=cx+r*Math.cos(sa),ay=cy+r*Math.sin(sa),bx=cx+r*Math.cos(ea),by=cy+r*Math.sin(ea);
+    // triangle fill
+    x.beginPath();x.moveTo(cx,cy);x.lineTo(ax,ay);x.lineTo(bx,by);x.closePath();
+    x.fillStyle='rgba(37,99,235,.08)';x.fill();
+    // sides
+    LN(x,cx,cy,ax,ay,'#2563eb',2);LN(x,cx,cy,bx,by,'#2563eb',2);
+    LN(x,ax,ay,bx,by,'#ef4444',3);
+    // angle
+    ARC(x,cx,cy,22,sa,ea,'#f59e0b',2);
+    const mid=sa+rad/2;
+    LBL(x,deg+'°',cx+38*Math.cos(mid),cy+38*Math.sin(mid),'#f59e0b','11px Segoe UI');
+    DOT(x,cx,cy,3);LBL(x,'O',cx-10,cy+12);
+    LBL(x,'A',cx+(r+13)*Math.cos(sa),cy+(r+13)*Math.sin(sa),'#2563eb');
+    LBL(x,'B',cx+(r+13)*Math.cos(ea),cy+(r+13)*Math.sin(ea),'#2563eb');
+    LBL(x,'r',cx+(r/2)*Math.cos(sa-.14)-6,cy+(r/2)*Math.sin(sa-.14),'#2563eb','11px Segoe UI');
+    LBL(x,'r',cx+(r/2)*Math.cos(ea+.14)+6,cy+(r/2)*Math.sin(ea+.14),'#2563eb','11px Segoe UI');
+    const mx=(ax+bx)/2,my=(ay+by)/2;
+    LBL(x,'chord',mx+(mx>cx?12:-12),my+(my>cy?14:-10),'#ef4444','bold 11px Segoe UI');
+}
+
+// ===== THEOREMS =====
+function drawThm(){
+    // T1: center=2×circumference
+    (function(){const c=document.getElementById('t1');if(!c)return;const x=CL(c),cx=80,cy=80,r=60;
+    ARC(x,cx,cy,r,0,2*PI,'#e2e8f0',2);
+    const aa=D2R(200),ba=D2R(340),ca=D2R(80);
+    const A={x:cx+r*Math.cos(aa),y:cy+r*Math.sin(aa)},B={x:cx+r*Math.cos(ba),y:cy+r*Math.sin(ba)},C={x:cx+r*Math.cos(ca),y:cy+r*Math.sin(ca)};
+    LN(x,cx,cy,A.x,A.y,'#2563eb',2);LN(x,cx,cy,B.x,B.y,'#2563eb',2);
+    LN(x,C.x,C.y,A.x,A.y,'#7c3aed',2);LN(x,C.x,C.y,B.x,B.y,'#7c3aed',2);
+    DOT(x,cx,cy,3);DOT(x,A.x,A.y,3,'#2563eb');DOT(x,B.x,B.y,3,'#2563eb');DOT(x,C.x,C.y,3,'#7c3aed');
+    LBL(x,'O',cx+8,cy-8);LBL(x,'A',A.x-8,A.y+8,'#2563eb');LBL(x,'B',B.x+8,B.y+8,'#2563eb');LBL(x,'C',C.x,C.y-10,'#7c3aed');
+    LBL(x,'2x',cx-2,cy+16,'#2563eb','10px Segoe UI');LBL(x,'x',C.x-4,C.y+15,'#7c3aed','10px Segoe UI');})();
+    // T2: semicircle=90
+    (function(){const c=document.getElementById('t2');if(!c)return;const x=CL(c),cx=80,cy=80,r=60;
+    ARC(x,cx,cy,r,0,2*PI,'#e2e8f0',2);LN(x,cx-r,cy,cx+r,cy,'#2563eb',2);
+    const ca=D2R(-55),C={x:cx+r*Math.cos(ca),y:cy+r*Math.sin(ca)};
+    LN(x,cx-r,cy,C.x,C.y,'#7c3aed',2);LN(x,cx+r,cy,C.x,C.y,'#7c3aed',2);
+    DOT(x,cx,cy,2);DOT(x,cx-r,cy,3,'#2563eb');DOT(x,cx+r,cy,3,'#2563eb');DOT(x,C.x,C.y,3,'#7c3aed');
+    LBL(x,'A',cx-r-8,cy+12,'#2563eb');LBL(x,'B',cx+r+8,cy+12,'#2563eb');LBL(x,'C',C.x+5,C.y-10,'#7c3aed');
+    LBL(x,'90°',C.x-16,C.y+12,'#ef4444','bold 10px Segoe UI');})();
+    // T3: same segment
+    (function(){const c=document.getElementById('t3');if(!c)return;const x=CL(c),cx=80,cy=80,r=60;
+    ARC(x,cx,cy,r,0,2*PI,'#e2e8f0',2);
+    const angs=[D2R(210),D2R(330),D2R(40),D2R(110)];
+    const P=angs.map(a=>({x:cx+r*Math.cos(a),y:cy+r*Math.sin(a)}));
+    LN(x,P[2].x,P[2].y,P[0].x,P[0].y,'#2563eb',2);LN(x,P[2].x,P[2].y,P[1].x,P[1].y,'#2563eb',2);
+    LN(x,P[3].x,P[3].y,P[0].x,P[0].y,'#7c3aed',2);LN(x,P[3].x,P[3].y,P[1].x,P[1].y,'#7c3aed',2);
+    const lb=['A','B','C','D'],of=[[-8,8],[8,8],[8,-8],[-10,-6]],cl=['#1e293b','#1e293b','#2563eb','#7c3aed'];
+    P.forEach((p,i)=>{DOT(x,p.x,p.y,3,cl[i]);LBL(x,lb[i],p.x+of[i][0],p.y+of[i][1],cl[i])});
+    LBL(x,'x',P[2].x-4,P[2].y+14,'#2563eb','10px Segoe UI');LBL(x,'x',P[3].x+6,P[3].y+12,'#7c3aed','10px Segoe UI');})();
+    // T4: cyclic quad
+    (function(){const c=document.getElementById('t4');if(!c)return;const x=CL(c),cx=80,cy=80,r=60;
+    ARC(x,cx,cy,r,0,2*PI,'#e2e8f0',2);
+    const angs=[D2R(-70),D2R(20),D2R(140),D2R(220)];
+    const P=angs.map(a=>({x:cx+r*Math.cos(a),y:cy+r*Math.sin(a)}));
+    x.beginPath();x.moveTo(P[0].x,P[0].y);P.forEach(p=>x.lineTo(p.x,p.y));x.closePath();
+    x.fillStyle='rgba(37,99,235,.1)';x.fill();x.strokeStyle='#2563eb';x.lineWidth=2;x.stroke();
+    const lb=['A','B','C','D'],of=[[-5,-10],[10,4],[5,10],[-10,4]];
+    P.forEach((p,i)=>{DOT(x,p.x,p.y,3,'#2563eb');LBL(x,lb[i],p.x+of[i][0],p.y+of[i][1],'#2563eb')});
+    LBL(x,'A+C=180°',cx,cy-4,'#ef4444','bold 9px Segoe UI');LBL(x,'B+D=180°',cx,cy+10,'#ef4444','9px Segoe UI');})();
+    // T5: tangent
+    (function(){const c=document.getElementById('t5');if(!c)return;const x=CL(c),cx=80,cy=80,r=55;
+    ARC(x,cx,cy,r,0,2*PI,'#e2e8f0',2);
+    const pa=D2R(30),px=cx+r*Math.cos(pa),py=cy+r*Math.sin(pa);
+    LN(x,cx,cy,px,py,'#2563eb',2);
+    const ta=pa+PI/2,tl=50;
+    LN(x,px-tl*Math.cos(ta),py-tl*Math.sin(ta),px+tl*Math.cos(ta),py+tl*Math.sin(ta),'#7c3aed',2.5);
+    const sq=7,rd={x:Math.cos(pa),y:Math.sin(pa)},td={x:Math.cos(ta),y:Math.sin(ta)};
+    x.beginPath();x.moveTo(px-sq*rd.x,py-sq*rd.y);x.lineTo(px-sq*rd.x+sq*td.x,py-sq*rd.y+sq*td.y);x.lineTo(px+sq*td.x,py+sq*td.y);x.strokeStyle='#ef4444';x.lineWidth=1.5;x.stroke();
+    DOT(x,cx,cy,2);DOT(x,px,py,3,'#2563eb');
+    LBL(x,'O',cx-8,cy-8);LBL(x,'P',px+10,py-8,'#2563eb');LBL(x,'90°',px-20,py-4,'#ef4444','bold 9px Segoe UI');})();
+}
+
+// ===== CALCULATOR =====
+function calc(){
+    // Arc
+    let a=parseFloat(document.getElementById('cAA').value),r=parseFloat(document.getElementById('cAR').value),m=document.getElementById('cAM').value;
+    const eA=document.getElementById('cARs');
+    if(!isNaN(a)&&!isNaN(r)&&a>0&&r>0){const rad=m==='r'?a:D2R(a);eA.innerHTML='Arc = <b>'+((r*rad).toFixed(4))+' cm</b>'}else eA.textContent='—';
+    // Sector
+    a=parseFloat(document.getElementById('cSA').value);r=parseFloat(document.getElementById('cSR').value);m=document.getElementById('cSM').value;
+    const eS=document.getElementById('cSRs');
+    if(!isNaN(a)&&!isNaN(r)&&a>0&&r>0){const rad=m==='r'?a:D2R(a);eS.innerHTML='Area = <b>'+((.5*r*r*rad).toFixed(4))+' cm²</b>'}else eS.textContent='—';
+    // Segment
+    a=parseFloat(document.getElementById('cGA').value);r=parseFloat(document.getElementById('cGR').value);m=document.getElementById('cGM').value;
+    const eG=document.getElementById('cGRs');
+    if(!isNaN(a)&&!isNaN(r)&&a>0&&r>0){const rad=m==='r'?a:D2R(a);const sc=.5*r*r*rad,tr=.5*r*r*Math.sin(rad);eG.innerHTML='Sec='+sc.toFixed(2)+' − Tri='+tr.toFixed(2)+'<br><b>Seg = '+(sc-tr).toFixed(4)+' cm²</b>'}else eG.textContent='—';
+    // Cosine Rule
+    const b1=parseFloat(document.getElementById('cCb').value),c1=parseFloat(document.getElementById('cCc').value),a1=parseFloat(document.getElementById('cCa').value);
+    const eC=document.getElementById('cCRs');
+    if(!isNaN(b1)&&!isNaN(c1)&&!isNaN(a1)&&b1>0&&c1>0&&a1>0){const v=b1*b1+c1*c1-2*b1*c1*Math.cos(D2R(a1));eC.innerHTML='a² = '+b1+'²+'+c1+'²−2('+b1+')('+c1+')cos'+a1+'° = '+v.toFixed(2)+'<br><b>a = '+Math.sqrt(Math.max(0,v)).toFixed(4)+'</b>'}else eC.textContent='—';
+    // Triangle Area
+    const ta=parseFloat(document.getElementById('cTa').value),tb=parseFloat(document.getElementById('cTb').value),tc=parseFloat(document.getElementById('cTc').value);
+    const eT=document.getElementById('cTRs');
+    if(!isNaN(ta)&&!isNaN(tb)&&!isNaN(tc)&&ta>0&&tb>0&&tc>0){const v=.5*ta*tb*Math.sin(D2R(tc));eT.innerHTML='½('+ta+')('+tb+')sin'+tc+'°<br><b>Area = '+v.toFixed(4)+' cm²</b>'}else eT.textContent='—';
+}
+
+// ===== QUIZ =====
+const ANS={
+    1:{t:'t',c:'7π',al:['7pi','7 pi','7 π','7pi cm','7πcm','7π cm']},
+    2:{t:'n',c:21.6,tl:.2},
+    3:{t:'n',c:62.8,tl:.2},
+    4:{t:'n',c:27,tl:.2},
+    5:{t:'n',c:22.6,tl:.2},
+    6:{t:'n',c:18.3,tl:.2},
+    7:{t:'n',c:138,tl:1.5},
+    8:{t:'n',c:17.3,tl:.2},
+    9:{t:'n',c:60,tl:.5},
+    10:{t:'n',c:65,tl:.5},
+    11:{t:'n',c:55,tl:.5},
+    12:{t:'m',cC:70,cD:105,tl:1}
+};
+function chk(n){
+    const d=ANS[n],fb=document.getElementById('f'+n);let ok=false;
+    if(d.t==='t'){const u=(document.getElementById('a'+n).value||'').trim().toLowerCase().replace(/\s+/g,'');const vs=[d.c.toLowerCase().replace(/\s+/g,''),...d.al.map(a=>a.toLowerCase().replace(/\s+/g,''))];ok=vs.includes(u)}
+    else if(d.t==='n'){const u=parseFloat(document.getElementById('a'+n).value);if(!isNaN(u))ok=Math.abs(u-d.c)<=d.tl}
+    else if(d.t==='m'){const uc=parseFloat(document.getElementById('a12c').value),ud=parseFloat(document.getElementById('a12d').value);if(!isNaN(uc)&&!isNaN(ud))ok=Math.abs(uc-d.cC)<=d.tl&&Math.abs(ud-d.cD)<=d.tl}
+    fb.className='feedback show '+(ok?'correct':'incorrect');
+    fb.textContent=ok?'✅ Correct! Well done!':'❌ Not quite — try again or view the solution.';
+    if(ok)ST.solved.add(n);updS();
+}
+function sol(n){document.getElementById('s'+n).classList.toggle('show')}
+function updS(){const s=ST.solved.size;document.getElementById('scoreN').textContent=s+' / 12';document.getElementById('qFill').style.width=(s/12*100)+'%';document.getElementById('prog').textContent='📊 '+s+'/12';save()}
+function resetQ(){ST.solved.clear();for(let i=1;i<=12;i++){const a=document.getElementById('a'+i);if(a)a.value='';const f=document.getElementById('f'+i);if(f){f.className='feedback';f.textContent=''}const s=document.getElementById('s'+i);if(s)s.classList.remove('show')}['a12c','a12d'].forEach(id=>{const e=document.getElementById(id);if(e)e.value=''});updS()}
+
+// ===== TRACKER =====
+function togD(n){if(ST.days.has(n))ST.days.delete(n);else ST.days.add(n);document.getElementById('d'+n).classList.toggle('completed');updT();save()}
+function updT(){const d=ST.days.size;document.getElementById('tFill').style.width=(d/7*100)+'%';document.getElementById('tTxt').textContent=d+' of 7 days completed'}
+function resetT(){ST.days.clear();for(let i=1;i<=7;i++){const e=document.getElementById('d'+i);if(e)e.classList.remove('completed')}updT();save()}
+
+// ===== STORAGE =====
+function save(){try{localStorage.setItem('cm4052',JSON.stringify({s:[...ST.solved],d:[...ST.days]}))}catch(e){}}
+function load(){try{const r=localStorage.getItem('cm4052');if(!r)return;const j=JSON.parse(r);if(j.s)j.s.forEach(q=>ST.solved.add(q));if(j.d)j.d.forEach(d=>{ST.days.add(d);const e=document.getElementById('d'+d);if(e)e.classList.add('completed')});updS();updT()}catch(e){}}
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded',()=>{buildGrid();load()});
+</script>
+</body>
+</html>
